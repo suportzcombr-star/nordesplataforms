@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nordes Platforms - Loja de Produtos Personalizados</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background:#050914;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  background:linear-gradient(90deg,#050914,#0b1a3a);
+  border-bottom:1px solid #1f2a4a;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-weight:bold;
+  letter-spacing:1px;
+  border: 1px solid rgba(255,255,255,0.05);
+  padding:2px 10px 2px 10px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.logo:hover {
+  border-color: #4cc9f0;
+}
+
+.logo img{
+  width:40px;
+  height:40px;
+}
+
+.logo span{
+  color:#4cc9f0;
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+nav a {
+  color: #b3c2ff;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #4cc9f0;
+  background: rgba(76,201,240,0.1);
+}
+
+nav button{
+  background:#0f2a55;
+  border:1px solid #2b4c8a;
+  color:white;
+  padding:8px 14px;
+  margin-left:10px;
+  border-radius:3px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+nav button:hover{
+  background:#1d4ed8;
+}
+
+.cart-icon {
+  position: relative;
+  cursor: pointer;
+  font-size: 20px;
+  color: #4cc9f0;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #4cc9f0;
+  color: #050914;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* HERO */
+.hero{
+  padding:80px 40px;
+  text-align:center;
+  background:linear-gradient(135deg, #0b1a3a 0%, #050914 50%, #0a1f3a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(76,201,240,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero h1{
+  font-size:48px;
+  margin-bottom:20px;
+  color:#fff;
+}
+
+.hero p{
+  color:#b3c2ff;
+  font-size:16px;
+  line-height:1.6;
+  margin-bottom:30px;
+}
+
+.cta{
+  margin-top:20px;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta button{
+  border:1px solid #2b4c8a;
+  color:white;
+  padding:12px 28px;
+  border-radius:3px;
+  cursor:pointer;
+  transition:0.2s;
+  font-weight: 600;
+}
+
+.primary{
+  background:#0f2a55;
+  color:white;
+  font-weight:bold;
+}
+
+.primary:hover {
+  background:#1d4ed8;
+}
+
+.secondary{
+  background:transparent;
+  border:2px solid #4cc9f0;
+  color:#4cc9f0;
+}
+
+.secondary:hover {
+  background: rgba(76,201,240,0.1);
+}
+
+/* FILTROS */
+.filters {
+  padding: 40px;
+  background: linear-gradient(90deg, rgba(11,26,58,0.3) 0%, transparent 50%, rgba(11,26,58,0.3) 100%);
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.filter-group label {
+  color: #b3c2ff;
+  font-size: 14px;
+}
+
+.filter-group select {
+  background: #0b1a3a;
+  border: 1px solid #1f2a4a;
+  color: #4cc9f0;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* PRODUTOS */
+.products-section {
+  padding: 60px 40px;
+}
+
+.section-title {
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #fff;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #4cc9f0, #00d9ff);
+  margin: 15px auto 0;
+  border-radius: 2px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.product-card {
+  background: linear-gradient(145deg, #000E1F, #081026);
+  border-radius: 15px;
+  border: 1px solid #1f2a4a;
+  overflow: hidden;
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  border-color: #4cc9f0;
+  box-shadow: 0 10px 30px rgba(76,201,240,0.2);
+}
+
+.product-image {
+  width: 100%;
+  height: 250px;
+  background: linear-gradient(135deg, rgba(76,201,240,0.1), rgba(0,217,255,0.05));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #4cc9f0, #00d9ff);
+  color: #050914;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.product-info {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-category {
+  color: #4cc9f0;
+  font-size: 12px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.product-name {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.product-description {
+  color: #b3c2ff;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  flex-grow: 1;
+}
+
+.product-specs {
+  color: #4cc9f0;
+  font-size: 12px;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: rgba(76,201,240,0.05);
+  border-radius: 5px;
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-price {
+  color: #4cc9f0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.product-price-old {
+  color: #b3c2ff;
+  font-size: 14px;
+  text-decoration: line-through;
+  margin-right: 10px;
+}
+
+.add-to-cart-btn {
+  background: linear-gradient(135deg, #4cc9f0, #00d9ff);
+  color: #050914;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  flex-grow: 1;
+}
+
+.add-to-cart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(76,201,240,0.4);
+}
+
+/* CATEGORIAS */
+.categories-section {
+  padding: 60px 40px;
+  background: linear-gradient(180deg, #050914 0%, #0b1a3a 100%);
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.category-card {
+  background: linear-gradient(145deg, #000E1F, #081026);
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid #1f2a4a;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  border-color: #4cc9f0;
+  box-shadow: 0 10px 30px rgba(76,201,240,0.15);
+}
+
+.category-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+  color: #4cc9f0;
+}
+
+.category-name {
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.category-count {
+  color: #b3c2ff;
+  font-size: 13px;
+}
+
+/* PROMOÇÕES */
+.promotions-section {
+  padding: 60px 40px;
+  background: linear-gradient(180deg, #0b1a3a 0%, #050914 100%);
+}
+
+.promotions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.promo-card {
+  background: linear-gradient(135deg, #0b1a3a, #000E1F);
+  padding: 40px;
+  border-radius: 15px;
+  border: 2px solid #4cc9f0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.promo-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4cc9f0, #00d9ff);
+}
+
+.promo-title {
+  color: #4cc9f0;
+  font-size: 24px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.promo-description {
+  color: #b3c2ff;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.promo-discount {
+  color: #00d9ff;
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.promo-code {
+  background: rgba(76,201,240,0.1);
+  border: 1px dashed #4cc9f0;
+  padding: 10px;
+  border-radius: 5px;
+  color: #4cc9f0;
+  font-family: monospace;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.promo-code:hover {
+  background: rgba(76,201,240,0.2);
+}
+
+/* NEWSLETTER */
+.newsletter-section {
+  padding: 60px 40px;
+  background: linear-gradient(135deg, #0b1a3a 0%, #050914 50%, #0a1f3a 100%);
+  text-align: center;
+}
+
+.newsletter-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.newsletter-content h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.newsletter-content p {
+  color: #b3c2ff;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.newsletter-form input {
+  flex-grow: 1;
+  padding: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid #1f2a4a;
+  border-radius: 5px;
+  color: #fff;
+}
+
+.newsletter-form input::placeholder {
+  color: #b3c2ff;
+}
+
+.newsletter-form button {
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #4cc9f0, #00d9ff);
+  color: #050914;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.newsletter-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(76,201,240,0.4);
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:50px;
+  border-top:1px solid #1f2a4a;
+  color:rgba(255,255,255,0.5);
+  background: linear-gradient(180deg, #050914 0%, #0b1a3a 100%);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  text-align: left;
+  margin-bottom: 40px;
+}
+
+.footer-section h4 {
+  color: #4cc9f0;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 8px;
+}
+
+.footer-section ul li a {
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-section ul li a:hover {
+  color: #4cc9f0;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 30px;
+  text-align: center;
+}
+
+/* MODAL CARRINHO */
+.cart-modal {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 400px;
+  height: 100vh;
+  background: linear-gradient(180deg, #0b1a3a, #050914);
+  border-left: 1px solid #1f2a4a;
+  transition: 0.3s;
+  z-index: 2000;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.cart-modal.open {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #1f2a4a;
+}
+
+.cart-header h2 {
+  color: #4cc9f0;
+}
+
+.close-cart {
+  color: #b3c2ff;
+  cursor: pointer;
+  font-size: 24px;
+  transition: 0.3s;
+}
+
+.close-cart:hover {
+  color: #4cc9f0;
+}
+
+.cart-item {
+  background: rgba(76,201,240,0.05);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  border: 1px solid #1f2a4a;
+}
+
+.cart-item-name {
+  color: #fff;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.cart-item-price {
+  color: #4cc9f0;
+  margin-bottom: 8px;
+}
+
+.cart-item-remove {
+  color: #b3c2ff;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.3s;
+}
+
+.cart-item-remove:hover {
+  color: #ff6b6b;
+}
+
+.cart-total {
+  position: absolute;
+  bottom: 80px;
+  left: 20px;
+  right: 20px;
+  padding: 20px;
+  background: rgba(76,201,240,0.1);
+  border-radius: 8px;
+  border: 1px solid #4cc9f0;
+  text-align: right;
+}
+
+.cart-total-label {
+  color: #b3c2ff;
+  font-size: 14px;
+}
+
+.cart-total-value {
+  color: #4cc9f0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.cart-checkout {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  width: calc(100% - 40px);
+}
+
+.cart-checkout button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #4cc9f0, #00d9ff);
+  color: #050914;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.cart-checkout button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(76,201,240,0.4);
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .hero {
+    padding: 60px 20px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .cart-modal {
+    width: 100%;
+    right: -100%;
+  }
+
+  .filters {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span>🚀</span>
+    <span>Nordes<span style="color: #4cc9f0;">Loja</span></span>
+  </div>
+
+  <nav>
+    <a href="#produtos">Produtos</a>
+    <a href="#categorias">Categorias</a>
+    <a href="#promocoes">Promoções</a>
+    <a href="ns.html">Voltar</a>
+    <div class="cart-icon" onclick="toggleCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cart-count">0</span>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Loja Oficial Nordes Platforms</h1>
+    <p>Produtos personalizados com a identidade da Nordes. Canecas, camisetas, lápis, canetas e muito mais para você levar a marca conosco.</p>
+    <div class="cta">
+      <button class="primary" onclick="scrollToProducts()">Ver Produtos</button>
+      <button class="secondary">Contato</button>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIAS -->
+<section class="categories-section" id="categorias">
+  <h2 class="section-title">Categorias</h2>
+  <div class="categories-grid">
+    <div class="category-card" onclick="filterByCategory('Bebidas')">
+      <div class="category-icon"><i class="fas fa-mug-hot"></i></div>
+      <div class="category-name">Bebidas</div>
+      <div class="category-count">8 produtos</div>
+    </div>
+
+    <div class="category-card" onclick="filterByCategory('Vestuário')">
+      <div class="category-icon"><i class="fas fa-shirt"></i></div>
+      <div class="category-name">Vestuário</div>
+      <div class="category-count">12 produtos</div>
+    </div>
+
+    <div class="category-card" onclick="filterByCategory('Papelaria')">
+      <div class="category-icon"><i class="fas fa-pen"></i></div>
+      <div class="category-name">Papelaria</div>
+      <div class="category-count">15 produtos</div>
+    </div>
+
+    <div class="category-card" onclick="filterByCategory('Acessórios')">
+      <div class="category-icon"><i class="fas fa-ring"></i></div>
+      <div class="category-name">Acessórios</div>
+      <div class="category-count">10 produtos</div>
+    </div>
+
+    <div class="category-card" onclick="filterByCategory('Tecnologia')">
+      <div class="category-icon"><i class="fas fa-laptop"></i></div>
+      <div class="category-name">Tecnologia</div>
+      <div class="category-count">9 produtos</div>
+    </div>
+
+    <div class="category-card" onclick="filterByCategory('Casa')">
+      <div class="category-icon"><i class="fas fa-home"></i></div>
+      <div class="category-name">Casa</div>
+      <div class="category-count">7 produtos</div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTROS -->
+<div class="filters">
+  <div class="filter-group">
+    <label for="sort">Ordenar por:</label>
+    <select id="sort" onchange="sortProducts()">
+      <option value="popular">Mais Popular</option>
+      <option value="price-low">Menor Preço</option>
+      <option value="price-high">Maior Preço</option>
+      <option value="newest">Mais Novo</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label for="price">Faixa de Preço:</label>
+    <select id="price" onchange="filterByPrice()">
+      <option value="all">Todos</option>
+      <option value="0-50">Até R$ 50</option>
+      <option value="50-100">R$ 50 - R$ 100</option>
+      <option value="100-200">R$ 100 - R$ 200</option>
+      <option value="200+">Acima de R$ 200</option>
+    </select>
+  </div>
+</div>
+
+<!-- PRODUTOS -->
+<section class="products-section" id="produtos">
+  <h2 class="section-title">Nossos Produtos</h2>
+  <div class="products-grid" id="products-grid">
+    <!-- Produtos serão inseridos aqui via JavaScript -->
+  </div>
+</section>
+
+<!-- PROMOÇÕES -->
+<section class="promotions-section" id="promocoes">
+  <h2 class="section-title">Promoções Especiais</h2>
+  <div class="promotions-grid">
+    <div class="promo-card">
+      <div class="promo-title"><i class="fas fa-tag"></i> Black Friday</div>
+      <div class="promo-description">Desconto especial em produtos selecionados</div>
+      <div class="promo-discount">-30%</div>
+      <div class="promo-code" onclick="copyCode('BLACKFRIDAY30')">BLACKFRIDAY30</div>
+      <p style="color: #b3c2ff; font-size: 12px;">Válido até 30 de Março</p>
+    </div>
+
+    <div class="promo-card">
+      <div class="promo-title"><i class="fas fa-gift"></i> Combo Especial</div>
+      <div class="promo-description">Compre 3 produtos e ganhe desconto</div>
+      <div class="promo-discount">-25%</div>
+      <div class="promo-code" onclick="copyCode('COMBO25')">COMBO25</div>
+      <p style="color: #b3c2ff; font-size: 12px;">Válido até 30 de Abril</p>
+    </div>
+
+    <div class="promo-card">
+      <div class="promo-title"><i class="fas fa-star"></i> Fidelidade</div>
+      <div class="promo-description">Clientes VIP ganham desconto exclusivo</div>
+      <div class="promo-discount">-20%</div>
+      <div class="promo-code" onclick="copyCode('VIP20')">VIP20</div>
+      <p style="color: #b3c2ff; font-size: 12px;">Válido permanentemente</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="newsletter-content">
+    <h2><i class="fas fa-envelope"></i> Fique por Dentro</h2>
+    <p>Receba as últimas novidades, promoções exclusivas e lançamentos direto no seu email.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Seu email" id="newsletter-email">
+      <button onclick="subscribeNewsletter()">Inscrever</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4><i class="fas fa-shopping-bag"></i> Loja</h4>
+      <ul>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#categorias">Categorias</a></li>
+        <li><a href="#promocoes">Promoções</a></li>
+        <li><a href="#">Frete e Entrega</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4><i class="fas fa-info-circle"></i> Sobre</h4>
+      <ul>
+        <li><a href="#">Quem Somos</a></li>
+        <li><a href="#">Nossa História</a></li>
+        <li><a href="#">Sustentabilidade</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4><i class="fas fa-headset"></i> Suporte</h4>
+      <ul>
+        <li><a href="#">Contato</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Devoluções</a></li>
+        <li><a href="#">Rastreamento</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4><i class="fas fa-lock"></i> Legal</h4>
+      <ul>
+        <li><a href="#">Termos de Serviço</a></li>
+        <li><a href="#">Privacidade</a></li>
+        <li><a href="#">Cookies</a></li>
+        <li><a href="#">Segurança</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>Nordes Platforms © 2026 — Loja Oficial. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- CARRINHO MODAL -->
+<div class="cart-modal" id="cart-modal">
+  <div class="cart-header">
+    <h2>Carrinho</h2>
+    <span class="close-cart" onclick="toggleCart()">&times;</span>
+  </div>
+  <div id="cart-items"></div>
+  <div class="cart-total">
+    <div class="cart-total-label">Total:</div>
+    <div class="cart-total-value" id="cart-total">R$ 0,00</div>
+  </div>
+  <div class="cart-checkout">
+    <button onclick="checkout()"><i class="fas fa-credit-card"></i> Finalizar Compra</button>
+  </div>
+</div>
+
+<script>
+// Base de dados de produtos
+const products = [
+  // Bebidas
+  { id: 1, name: 'Caneca Nordes Branca', category: 'Bebidas', price: 35.00, image: '☕', badge: 'Popular' },
+  { id: 2, name: 'Caneca Nordes Preta', category: 'Bebidas', price: 35.00, image: '☕', badge: 'Popular' },
+  { id: 3, name: 'Caneca Térmica Nordes', category: 'Bebidas', price: 65.00, image: '🌡️', badge: 'Premium' },
+  { id: 4, name: 'Garrafa Térmica 500ml', category: 'Bebidas', price: 85.00, image: '🧊', badge: 'Novo' },
+  { id: 5, name: 'Copo Reutilizável Nordes', category: 'Bebidas', price: 28.00, image: '🥤', badge: null },
+  { id: 6, name: 'Garrafinha de Água Nordes', category: 'Bebidas', price: 45.00, image: '💧', badge: null },
+  { id: 7, name: 'Caneca Gradiente Nordes', category: 'Bebidas', price: 42.00, image: '☕', badge: 'Novo' },
+  { id: 8, name: 'Jogo de Canecas Nordes', category: 'Bebidas', price: 95.00, image: '☕☕', badge: 'Combo' },
+
+  // Vestuário
+  { id: 9, name: 'Camiseta Nordes Branca', category: 'Vestuário', price: 59.00, image: '👕', badge: 'Popular' },
+  { id: 10, name: 'Camiseta Nordes Preta', category: 'Vestuário', price: 59.00, image: '👕', badge: 'Popular' },
+  { id: 11, name: 'Camiseta Premium Nordes', category: 'Vestuário', price: 89.00, image: '👕', badge: 'Premium' },
+  { id: 12, name: 'Hoodie Nordes', category: 'Vestuário', price: 149.00, image: '🧥', badge: 'Premium' },
+  { id: 13, name: 'Jaqueta Nordes', category: 'Vestuário', price: 199.00, image: '🧥', badge: 'Premium' },
+  { id: 14, name: 'Boné Nordes', category: 'Vestuário', price: 45.00, image: '🧢', badge: null },
+  { id: 15, name: 'Meia Nordes', category: 'Vestuário', price: 25.00, image: '🧦', badge: null },
+  { id: 16, name: 'Moletom Nordes', category: 'Vestuário', price: 129.00, image: '🧥', badge: 'Novo' },
+  { id: 17, name: 'Calça Moletom Nordes', category: 'Vestuário', price: 119.00, image: '👖', badge: null },
+  { id: 18, name: 'Bermuda Nordes', category: 'Vestuário', price: 79.00, image: '🩳', badge: null },
+  { id: 19, name: 'Jaqueta Impermeável', category: 'Vestuário', price: 189.00, image: '🧥', badge: 'Novo' },
+  { id: 20, name: 'Polo Nordes', category: 'Vestuário', price: 89.00, image: '👕', badge: null },
+
+  // Papelaria
+  { id: 21, name: 'Caneta Nordes Azul', category: 'Papelaria', price: 8.00, image: '🖊️', badge: null },
+  { id: 22, name: 'Caneta Nordes Preta', category: 'Papelaria', price: 8.00, image: '🖊️', badge: null },
+  { id: 23, name: 'Lápis Nordes HB', category: 'Papelaria', price: 5.00, image: '✏️', badge: null },
+  { id: 24, name: 'Caderno Nordes 200 folhas', category: 'Papelaria', price: 35.00, image: '📓', badge: 'Popular' },
+  { id: 25, name: 'Caderno Nordes 100 folhas', category: 'Papelaria', price: 22.00, image: '📓', badge: null },
+  { id: 26, name: 'Bloco de Notas Nordes', category: 'Papelaria', price: 15.00, image: '📝', badge: null },
+  { id: 27, name: 'Marcadores Nordes (6 cores)', category: 'Papelaria', price: 18.00, image: '🖍️', badge: null },
+  { id: 28, name: 'Estojo Nordes', category: 'Papelaria', price: 45.00, image: '📦', badge: 'Novo' },
+  { id: 29, name: 'Régua Nordes 30cm', category: 'Papelaria', price: 12.00, image: '📏', badge: null },
+  { id: 30, name: 'Adesivos Nordes (100 un)', category: 'Papelaria', price: 25.00, image: '🎫', badge: 'Popular' },
+  { id: 31, name: 'Fita Adesiva Nordes', category: 'Papelaria', price: 10.00, image: '📦', badge: null },
+  { id: 32, name: 'Post-it Nordes', category: 'Papelaria', price: 12.00, image: '📌', badge: null },
+  { id: 33, name: 'Caneta Gel Nordes', category: 'Papelaria', price: 6.00, image: '🖊️', badge: null },
+  { id: 34, name: 'Lápis de Cor Nordes (12 cores)', category: 'Papelaria', price: 28.00, image: '🖍️', badge: null },
+  { id: 35, name: 'Borracha Nordes', category: 'Papelaria', price: 4.00, image: '🧹', badge: null },
+
+  // Acessórios
+  { id: 36, name: 'Pulseira Nordes', category: 'Acessórios', price: 32.00, image: '⌚', badge: null },
+  { id: 37, name: 'Chaveiro Nordes', category: 'Acessórios', price: 18.00, image: '🔑', badge: 'Popular' },
+  { id: 38, name: 'Mochila Nordes', category: 'Acessórios', price: 129.00, image: '🎒', badge: 'Premium' },
+  { id: 39, name: 'Bolsa Nordes', category: 'Acessórios', price: 99.00, image: '👜', badge: null },
+  { id: 40, name: 'Cinto Nordes', category: 'Acessórios', price: 55.00, image: '👖', badge: null },
+  { id: 41, name: 'Óculos de Sol Nordes', category: 'Acessórios', price: 149.00, image: '😎', badge: 'Premium' },
+  { id: 42, name: 'Lenço Nordes', category: 'Acessórios', price: 35.00, image: '🧣', badge: null },
+  { id: 43, name: 'Carteira Nordes', category: 'Acessórios', price: 79.00, image: '💼', badge: null },
+  { id: 44, name: 'Porta-Cartão Nordes', category: 'Acessórios', price: 42.00, image: '🎫', badge: null },
+  { id: 45, name: 'Relógio Nordes', category: 'Acessórios', price: 199.00, image: '⌚', badge: 'Premium' },
+
+  // Tecnologia
+  { id: 46, name: 'Mouse Pad Nordes', category: 'Tecnologia', price: 35.00, image: '🖱️', badge: null },
+  { id: 47, name: 'Suporte para Notebook', category: 'Tecnologia', price: 89.00, image: '💻', badge: null },
+  { id: 48, name: 'Cabo USB Nordes', category: 'Tecnologia', price: 25.00, image: '🔌', badge: null },
+  { id: 49, name: 'Fone de Ouvido Nordes', category: 'Tecnologia', price: 149.00, image: '🎧', badge: 'Premium' },
+  { id: 50, name: 'Powerbank Nordes 20000mAh', category: 'Tecnologia', price: 129.00, image: '🔋', badge: 'Popular' },
+  { id: 51, name: 'Carregador Rápido Nordes', category: 'Tecnologia', price: 65.00, image: '🔌', badge: null },
+  { id: 52, name: 'Hub USB Nordes', category: 'Tecnologia', price: 79.00, image: '🔌', badge: null },
+  { id: 53, name: 'Webcam Nordes HD', category: 'Tecnologia', price: 189.00, image: '📷', badge: 'Novo' },
+  { id: 54, name: 'Teclado Mecânico Nordes', category: 'Tecnologia', price: 299.00, image: '⌨️', badge: 'Premium' },
+
+  // Casa
+  { id: 55, name: 'Luminária Nordes', category: 'Casa', price: 79.00, image: '💡', badge: null },
+  { id: 56, name: 'Almofada Nordes', category: 'Casa', price: 55.00, image: '🛋️', badge: null },
+  { id: 57, name: 'Tapete Nordes', category: 'Casa', price: 89.00, image: '🧶', badge: null },
+  { id: 58, name: 'Quadro Nordes', category: 'Casa', price: 99.00, image: '🖼️', badge: 'Popular' },
+  { id: 59, name: 'Relógio de Parede Nordes', category: 'Casa', price: 65.00, image: '🕐', badge: null },
+  { id: 60, name: 'Espelho Nordes', category: 'Casa', price: 75.00, image: '🪞', badge: null },
+  { id: 61, name: 'Jogo de Toalhas Nordes', category: 'Casa', price: 85.00, image: '🛁', badge: 'Novo' },
+];
+
+let cart = [];
+let currentFilter = 'all';
+
+// Renderizar produtos
+function renderProducts(productsToRender = products) {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = productsToRender.map(product => `
+    <div class="product-card">
+      <div class="product-image">
+        ${product.image}
+        ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+      </div>
+      <div class="product-info">
+        <div class="product-category">${product.category}</div>
+        <div class="product-name">${product.name}</div>
+        <div class="product-description">Produto oficial Nordes Platforms com qualidade premium.</div>
+        <div class="product-specs">
+          <i class="fas fa-check"></i> Personalizado com logo
+        </div>
+        <div class="product-footer">
+          <div class="product-price">R$ ${product.price.toFixed(2)}</div>
+          <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+            <i class="fas fa-cart-plus"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Adicionar ao carrinho
+function addToCart(productId) {
+  const product = products.find(p => p.id === productId);
+  const existingItem = cart.find(item => item.id === productId);
+  
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    cart.push({ ...product, quantity: 1 });
+  }
+  
+  updateCart();
+  alert(`${product.name} adicionado ao carrinho!`);
+}
+
+// Atualizar carrinho
+function updateCart() {
+  document.getElementById('cart-count').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+  
+  const cartItemsDiv = document.getElementById('cart-items');
+  cartItemsDiv.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-name">${item.name}</div>
+      <div class="cart-item-price">R$ ${(item.price * item.quantity).toFixed(2)} (x${item.quantity})</div>
+      <div class="cart-item-remove" onclick="removeFromCart(${item.id})">
+        <i class="fas fa-trash"></i> Remover
+      </div>
+    </div>
+  `).join('');
+  
+  const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  document.getElementById('cart-total').textContent = `R$ ${total.toFixed(2)}`;
+}
+
+// Remover do carrinho
+function removeFromCart(productId) {
+  cart = cart.filter(item => item.id !== productId);
+  updateCart();
+}
+
+// Toggle carrinho
+function toggleCart() {
+  document.getElementById('cart-modal').classList.toggle('open');
+}
+
+// Filtrar por categoria
+function filterByCategory(category) {
+  currentFilter = category;
+  const filtered = products.filter(p => p.category === category);
+  renderProducts(filtered);
+  document.getElementById('produtos').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Filtrar por preço
+function filterByPrice() {
+  const priceRange = document.getElementById('price').value;
+  let filtered = products;
+  
+  if (priceRange === '0-50') filtered = products.filter(p => p.price <= 50);
+  else if (priceRange === '50-100') filtered = products.filter(p => p.price > 50 && p.price <= 100);
+  else if (priceRange === '100-200') filtered = products.filter(p => p.price > 100 && p.price <= 200);
+  else if (priceRange === '200+') filtered = products.filter(p => p.price > 200);
+  
+  renderProducts(filtered);
+}
+
+// Ordenar produtos
+function sortProducts() {
+  const sortBy = document.getElementById('sort').value;
+  let sorted = [...products];
+  
+  if (sortBy === 'price-low') sorted.sort((a, b) => a.price - b.price);
+  else if (sortBy === 'price-high') sorted.sort((a, b) => b.price - a.price);
+  else if (sortBy === 'newest') sorted.reverse();
+  
+  renderProducts(sorted);
+}
+
+// Scroll para produtos
+function scrollToProducts() {
+  document.getElementById('produtos').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Copiar código de promoção
+function copyCode(code) {
+  navigator.clipboard.writeText(code);
+  alert(`Código "${code}" copiado para a área de transferência!`);
+}
+
+// Inscrever newsletter
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletter-email').value;
+  if (email) {
+    alert(`Obrigado por se inscrever com ${email}!`);
+    document.getElementById('newsletter-email').value = '';
+  } else {
+    alert('Por favor, insira um email válido.');
+  }
+}
+
+// Checkout
+function checkout() {
+  if (cart.length === 0) {
+    alert('Seu carrinho está vazio!');
+    return;
+  }
+  
+  const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  alert(`Pedido no valor de R$ ${total.toFixed(2)} enviado para processamento!`);
+  cart = [];
+  updateCart();
+  toggleCart();
+}
+
+// Inicializar
+renderProducts();
+</script>
+
+</body>
+</html>
